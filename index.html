@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>برای فاطمه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@300;400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <button id="mood-toggle" class="mood-toggle" type="button" aria-label="تغییر به نور شمع" title="حالت نور شمع">
+    <span aria-hidden="true">🕯️</span>
+    <span class="mood-label">نور شمع</span>
+  </button>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- صفحه ورود سورپرایزی -->
+  <div id="curtain" class="curtain" role="dialog" aria-modal="true" aria-label="هدیه ورود">
+    <div class="curtain-inner">
+      <div class="wax-seal" aria-hidden="true">
+        <span>ف</span>
+      </div>
+      <p id="envelope-title" class="curtain-title">یک هدیه کوچک برای فاطمه‌ی عزیز</p>
+      <button id="open-gift-btn" class="gift-btn" type="button">
+        <span id="envelope-btn-text">باز کردن نامه</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- محتوای اصلی سایت -->
+  <main id="main-content" class="main-content" hidden>
+    <!-- پرده اول: شبِ ستاره‌ای و گرامافون -->
+    <div class="night-act">
+      <div class="container">
+        <header class="hero">
+          <h1 class="hero-name">
+            <span id="recipient-name">فاطمه</span> جان
+          </h1>
+          <p id="countdown-heading" class="hero-subtitle">تا روزی که رسماً همسرم می‌شی</p>
+          <p class="date-ribbon">عهدِ ابدیِ ما · ۱ بهمن ۱۴۰۵</p>
+
+          <div id="countdown" class="countdown" aria-live="polite">
+            <div class="time-unit">
+              <span id="days" class="time-value">۳۰</span>
+              <span class="time-label">روز</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <span id="hours" class="time-value">۰۰</span>
+              <span class="time-label">ساعت</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <span id="minutes" class="time-value">۰۰</span>
+              <span class="time-label">دقیقه</span>
+            </div>
+            <span class="time-sep" aria-hidden="true">:</span>
+            <div class="time-unit">
+              <span id="seconds" class="time-value">۰۰</span>
+              <span class="time-label">ثانیه</span>
+            </div>
+          </div>
+
+          <div class="calendar-action">
+            <button id="save-calendar-btn" class="calendar-btn" type="button">
+              ذخیره تاریخ ۱ بهمن در تقویم
+            </button>
+          </div>
+        </header>
+
+        <!-- پلیر گرامافون -->
+        <section class="player-section" aria-label="پخش‌کننده آهنگ">
+          <div class="player-card">
+            <div class="turntable">
+              <div id="turntable-glow" class="turntable-glow" aria-hidden="true"></div>
+              <div id="vinyl-disc" class="vinyl-disc">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-label">
+                  <img id="cover-img" src="" alt="کاور آهنگ" />
+                </div>
+                <div class="vinyl-spindle"></div>
+              </div>
+              <div id="tonearm" class="tonearm" aria-hidden="true">
+                <div class="tonearm-base"></div>
+                <div class="tonearm-arm"></div>
+                <div class="tonearm-head"></div>
+              </div>
+            </div>
+
+            <div class="player-info">
+              <div class="track-meta">
+                <h2 id="song-title" class="song-title">دختر خوب</h2>
+                <p id="song-artist" class="song-artist">مجید رضوی</p>
+                <p id="player-whisper" class="player-whisper"></p>
+                <span id="audio-mode-badge" class="audio-badge" hidden>پخش ملودی پیش‌نمایش</span>
+              </div>
+
+              <div class="visualizer" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+
+              <div class="progress-wrap">
+                <input
+                  id="seek-bar"
+                  class="seek-bar"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="0"
+                  aria-label="نوار زمان آهنگ"
+                />
+                <div class="time-row">
+                  <span id="current-time">۰۰:۰۰</span>
+                  <span id="total-time">۰۰:۰۰</span>
+                </div>
+              </div>
+
+              <div class="controls">
+                <button id="mute-btn" class="icon-btn" type="button" aria-label="قطع و وصل صدا" title="صدا">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path id="volume-waves" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                </button>
+
+                <button id="play-pause-btn" class="play-btn" type="button" aria-label="پخش یا توقف">
+                  <svg id="play-icon" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                  <svg id="pause-icon" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" hidden>
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                  </svg>
+                </button>
+
+                <button id="replay-btn" class="icon-btn" type="button" aria-label="پخش از ابتدا" title="از ابتدا">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <audio id="audio-element" preload="metadata"></audio>
+        </section>
+      </div>
+    </div>
+
+    <!-- پرده دوم: آلبوم و نامه یکپارچه روی کاغذ کرم گرم -->
+    <div class="album-act">
+      <svg class="album-edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,56 Q720,0 1440,56 L1440,56 L0,56 Z" fill="#faf4eb" />
+        <path d="M0,55 Q720,-1 1440,55" fill="none" stroke="rgba(230, 199, 139, 0.55)" stroke-width="2" />
+      </svg>
+      <div class="container album-sheet">
+        <!-- گالری خاطرات -->
+        <section class="gallery-section" aria-label="قاب‌های خاطره">
+          <h2 class="album-heading">لحظه‌های ما</h2>
+          <div id="polaroid-grid" class="polaroid-grid"></div>
+        </section>
+
+        <div class="album-divider" aria-hidden="true">✦</div>
+
+        <!-- خط زمانی کوتاه -->
+        <section class="timeline-section" aria-label="خط زمانی رابطه ما">
+          <h2 class="album-heading">مسیرِ ما تا همیشگی شدن</h2>
+          <div id="timeline-list" class="timeline-list"></div>
+        </section>
+
+        <div class="album-divider" aria-hidden="true">✦</div>
+
+        <!-- دکمه ظریف دلیل‌های عشق -->
+        <section class="love-jar-section" aria-label="دلایل دوست داشتن">
+          <p id="love-reason-count" class="love-reason-count"></p>
+          <blockquote id="love-reason-text" class="love-reason-text"></blockquote>
+          <button id="next-reason-btn" class="album-btn" type="button">
+            یه دلیل دیگه بگو که چرا دوستم داری
+          </button>
+        </section>
+
+        <div class="album-divider" aria-hidden="true">✦</div>
+
+        <!-- نامه عاشقانه -->
+        <section class="letter-section" aria-label="نامه عاشقانه">
+          <article class="letter-frame">
+            <p id="letter-greeting" class="letter-greeting"></p>
+            <div id="letter-body" class="letter-body"></div>
+            <div class="letter-footer">
+              <p id="letter-signature" class="letter-signature"></p>
+              <div class="letter-seal" aria-hidden="true">ف</div>
+            </div>
+          </article>
+        </section>
+
+        <div class="album-divider" aria-hidden="true">✦</div>
+
+        <!-- باکس حرف‌های نگفته‌ی فاطمه -->
+        <section class="secret-box-section" aria-label="حرف‌های نگفته‌ی تو">
+          <div class="secret-box">
+            <h2 class="album-heading">نوبتِ توئه فاطمه جان…</h2>
+            <p class="secret-subtitle">
+              چیزهایی که شاید هیچ‌وقت روت نشده بهم بگی، یا هر حرفِ یواشکی‌ای که توی دلت مونده… اینجا برام بنویس
+            </p>
+            <textarea
+              id="secret-input"
+              class="secret-textarea"
+              rows="5"
+              placeholder="اینجا از ته دلت برام بنویس..."
+              aria-label="متن پیام تو برای من"
+            ></textarea>
+            <div class="secret-actions">
+              <button id="secret-send-btn" class="celebrate-btn" type="button">
+                بفرست برای من ❤️
+              </button>
+              <button id="secret-copy-btn" class="album-btn" type="button">
+                کپی متن
+              </button>
+            </div>
+            <p id="secret-status" class="secret-status" hidden></p>
+          </div>
+        </section>
+
+        <!-- سورپرایز پایانی -->
+        <footer class="album-footer">
+          <button id="celebrate-btn" class="celebrate-btn" type="button">
+            اگه لبخند زدی، اینجا رو بزن
+          </button>
+          <p id="surprise-message" class="surprise-message" hidden></p>
+          <p class="footer-note">ساخته‌شده با عشق برای فاطمه</p>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <!-- مودال بزرگ‌نمایی عکس -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="نمایش تصویر" hidden>
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="بستن">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption>
+        <p id="lightbox-caption"></p>
+        <span id="lightbox-date"></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
