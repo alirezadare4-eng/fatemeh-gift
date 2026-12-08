@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@300;400;500;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
@@ -22,20 +22,22 @@
 
   <!-- صفحه ورود سورپرایزی -->
   <div id="curtain" class="curtain" role="dialog" aria-modal="true" aria-label="هدیه ورود">
-    <div class="curtain-inner">
+    <div class="curtain-card">
       <div class="wax-seal" aria-hidden="true">
         <span>ف</span>
       </div>
       <p id="envelope-title" class="curtain-title">یک هدیه کوچک برای فاطمه‌ی عزیز</p>
       <form id="curtain-form" class="curtain-form" novalidate>
-        <input
-          id="passcode-input"
-          class="passcode-input"
-          type="text"
-          autocomplete="off"
-          placeholder="رمز ورود…"
-          aria-label="رمز ورود"
-        />
+        <div class="passcode-wrap">
+          <input
+            id="passcode-input"
+            class="passcode-input"
+            type="text"
+            autocomplete="off"
+            placeholder="رمز ورود را بنویس…"
+            aria-label="رمز ورود"
+          />
+        </div>
         <p id="passcode-hint" class="passcode-hint"></p>
         <p id="passcode-error" class="passcode-error" hidden>رمز اشتباهه عزیز دلم، دوباره امتحان کن</p>
         <button id="open-gift-btn" class="gift-btn" type="submit">
@@ -263,7 +265,7 @@
     </figure>
   </div>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
