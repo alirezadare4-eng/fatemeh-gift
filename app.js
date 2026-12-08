@@ -5,6 +5,12 @@
   const toPersian = (value) =>
     String(value).replace(/\d/g, (d) => persianDigits[Number(d)]);
 
+  const toEnglishDigits = (value) =>
+    String(value || "")
+      .replace(/[۰-۹]/g, (d) => String(persianDigits.indexOf(d)))
+      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
+      .trim();
+
   const formatTime = (sec) => {
     const safe = Math.max(0, Math.floor(sec || 0));
     const m = String(Math.floor(safe / 60)).padStart(2, "0");
@@ -737,17 +743,48 @@
     initCalendarButton();
 
     const curtain = document.getElementById("curtain");
+    const curtainForm = document.getElementById("curtain-form");
+    const passcodeInput = document.getElementById("passcode-input");
+    const passcodeHint = document.getElementById("passcode-hint");
+    const passcodeError = document.getElementById("passcode-error");
     const mainContent = document.getElementById("main-content");
-    const openBtn = document.getElementById("open-gift-btn");
 
-    openBtn.addEventListener("click", () => {
-      curtain.classList.add("is-open");
-      mainContent.hidden = false;
-      player.play();
-      setTimeout(() => {
-        curtain.style.display = "none";
-      }, 950);
-    });
+    const normalizeCode = (val) =>
+      toEnglishDigits(val)
+        .replace(/ي/g, "ی")
+        .replace(/ك/g, "ک")
+        .trim();
+
+    if (passcodeHint && SITE_CONFIG.passcodeHint) {
+      passcodeHint.textContent = SITE_CONFIG.passcodeHint;
+    }
+
+    if (curtainForm) {
+      curtainForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const expected = normalizeCode(SITE_CONFIG.passcode || "");
+        const entered = normalizeCode(passcodeInput ? passcodeInput.value : "");
+
+        if (expected && entered !== expected) {
+          if (passcodeError) passcodeError.hidden = false;
+          if (passcodeInput) {
+            passcodeInput.classList.remove("is-shake");
+            void passcodeInput.offsetWidth;
+            passcodeInput.classList.add("is-shake");
+            passcodeInput.focus();
+          }
+          return;
+        }
+
+        if (passcodeError) passcodeError.hidden = true;
+        curtain.classList.add("is-open");
+        mainContent.hidden = false;
+        player.play();
+        setTimeout(() => {
+          curtain.style.display = "none";
+        }, 950);
+      });
+    }
 
     const celebrateBtn = document.getElementById("celebrate-btn");
     const surpriseMsg = document.getElementById("surprise-message");

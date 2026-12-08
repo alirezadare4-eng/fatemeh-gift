@@ -27,9 +27,21 @@
         <span>ف</span>
       </div>
       <p id="envelope-title" class="curtain-title">یک هدیه کوچک برای فاطمه‌ی عزیز</p>
-      <button id="open-gift-btn" class="gift-btn" type="button">
-        <span id="envelope-btn-text">باز کردن نامه</span>
-      </button>
+      <form id="curtain-form" class="curtain-form" novalidate>
+        <input
+          id="passcode-input"
+          class="passcode-input"
+          type="text"
+          autocomplete="off"
+          placeholder="رمز ورود…"
+          aria-label="رمز ورود"
+        />
+        <p id="passcode-hint" class="passcode-hint"></p>
+        <p id="passcode-error" class="passcode-error" hidden>رمز اشتباهه عزیز دلم، دوباره امتحان کن</p>
+        <button id="open-gift-btn" class="gift-btn" type="submit">
+          <span id="envelope-btn-text">باز کردن نامه</span>
+        </button>
+      </form>
     </div>
   </div>
 

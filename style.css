@@ -165,6 +165,68 @@ body.is-candlelight .mood-toggle {
   font-weight: 600;
 }
 
+.curtain-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.passcode-input {
+  width: 220px;
+  padding: 0.75rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--gold-bright);
+  font-family: var(--font-ui);
+  font-size: 1.05rem;
+  text-align: center;
+  letter-spacing: 0.25em;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.passcode-input::placeholder {
+  letter-spacing: 0;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+}
+
+.passcode-input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 18px rgba(230, 199, 139, 0.2);
+}
+
+.passcode-input.is-shake {
+  animation: shakeInput 0.4s ease;
+  border-color: var(--rose);
+}
+
+@keyframes shakeInput {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.passcode-hint {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.passcode-error {
+  font-size: 0.85rem;
+  color: var(--rose);
+}
+
 .gift-btn {
   padding: 0.9rem 2.4rem;
   border-radius: 999px;
